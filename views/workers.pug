@@ -1,0 +1,38 @@
+extends layouts.pug
+
+block content
+  h2 Workers Management
+  form(method="POST", action="/workers/add" enctype="multipart/form-data")
+    input(type="text", name="fullName", placeholder="Full Name", required)
+    input(type="text", name="NIN", placeholder="NIN", required)
+    input(type="text", name="contact", placeholder="Contact", required)
+    input(type="text", name="bioData", placeholder="Bio Data")
+    select(name="role")
+      option(value="Manager") Manager
+      option(value="Sales") Sales
+      option(value="Stock") Stock
+    input(type="text", name="registrationID", placeholder="Registration ID", required)
+    input(type="email", name="email", placeholder="Email", required)
+    input(type="password", name="password", placeholder="Password", required)
+    input(type="file", name="profilePic")
+    button(type="submit") Add Worker
+  hr
+  table
+    thead
+      tr
+        th Profile
+        th Name
+        th Role
+        th NIN
+        th Contact
+        th Registration ID
+    tbody
+      each worker in workers
+        tr
+          td
+            img(src=worker.profilePic, width="50")
+          td= worker.fullName
+          td= worker.role
+          td= worker.NIN
+          td= worker.contact
+          td= worker.registrationID

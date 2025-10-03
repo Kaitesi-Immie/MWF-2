@@ -1,0 +1,30 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Manager Dashboard
+    style.
+      body { font-family: Arial, sans-serif; background-color: #f0f2f5; margin: 0; padding: 0; }
+      header { background-color: #4a00e0; color: white; padding: 20px; text-align: center; }
+      .container { padding: 20px; }
+      .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+      a.logout { color: white; text-decoration: none; float: right; margin-top: -35px; }
+  body
+    header
+      h1 Manager Dashboard
+      a.logout(href="/logout") Logout
+    .container
+      h2 Welcome #{name}!
+      p Role: Manager
+      .card
+        h3 Stock Overview
+        p Total Stock: 0
+        p Low Stock: 0
+      .card
+        h3 Sales Overview
+        p Total Sales: 0
+        p Top-selling Products: N/A
+      .card
+        h3 Workers Overview
+        p Total Workers: 0

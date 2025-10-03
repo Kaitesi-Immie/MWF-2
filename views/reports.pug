@@ -1,0 +1,84 @@
+extends layout
+
+block content
+  h2 Reports
+
+  //- Tabs
+  .tabs(style="margin-bottom:1rem; display:flex; gap:1rem")
+    button.tab-button(data-tab="stock") Stock Report
+    button.tab-button(data-tab="sales") Sales Report
+    button.tab-button(data-tab="workers") Worker Report
+
+  //- Stock Report
+  .tab-content#stock(style="display:block")
+    h3 Stock Report
+    table
+      tr
+        th Product
+        th Type
+        th Quantity
+        th Supplier
+        th Quality
+        th Color
+      each item in stocks
+        tr
+          td #{item.product.name}
+          td #{item.product.type}
+          td #{item.quantity}
+          td #{item.product.supplierName}
+          td #{item.product.quality}
+          td #{item.product.color}
+
+  //- Sales Report
+  .tab-content#sales(style="display:none")
+    h3 Sales Report
+    table
+      tr
+        th Customer
+        th Product
+        th Quantity
+        th Unit Price
+        th Total Price
+        th Payment
+        th Sales Agent
+        th Date
+      each sale in sales
+        tr
+          td #{sale.customerName}
+          td #{sale.productRef.name}
+          td #{sale.quantity}
+          td #{sale.unitPrice.toFixed(2)}
+          td #{sale.totalPrice.toFixed(2)}
+          td #{sale.paymentType}
+          td #{sale.salesAgentRef.fullName}
+          td #{sale.date.toDateString()}
+
+  //- Worker Report
+  .tab-content#workers(style="display:none")
+    h3 Worker Report
+    table
+      tr
+        th Name
+        th Role
+        th Contact
+        th NIN
+        th Email
+      each worker in workers
+        tr
+          td #{worker.fullName}
+          td #{worker.role}
+          td #{worker.contact}
+          td #{worker.NIN}
+          td #{worker.email}
+
+  //- Tabs Script
+  script.
+    const tabs = document.querySelectorAll('.tab-button');
+    const contents = document.querySelectorAll('.tab-content');
+    tabs.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const target = btn.getAttribute('data-tab');
+        contents.forEach(c=>c.style.display='none');
+        document.getElementById(target).style.display='block';
+      });
+    });

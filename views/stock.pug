@@ -1,0 +1,37 @@
+extends layouts.pug
+
+block content
+  h2 Stock Management
+  if user.role === 'Manager'
+    form(method="POST", action="/stock/add")
+      input(type="text", name="productName", placeholder="Product Name", required)
+      select(name="type")
+        option(value="Timber") Timber
+        option(value="Furniture") Furniture
+        option(value="Hardwood") Hardwood
+        option(value="Softwood") Softwood
+      input(type="number", name="costPrice", placeholder="Cost Price", required)
+      input(type="number", name="productPrice", placeholder="Product Price", required)
+      input(type="number", name="quantity", placeholder="Quantity", required)
+      input(type="text", name="supplierName", placeholder="Supplier Name", required)
+      input(type="text", name="quality", placeholder="Quality")
+      input(type="text", name="color", placeholder="Color")
+      input(type="text", name="measurements", placeholder="Measurements")
+      button(type="submit") Add Stock
+  hr
+  table
+    thead
+      tr
+        th Product Name
+        th Type
+        th Quantity
+        th Unit Price
+        th Supplier
+    tbody
+      each stock in stocks
+        tr
+          td= stock.productName
+          td= stock.type
+          td= stock.quantity
+          td= stock.productPrice
+          td= stock.supplierName

@@ -1,0 +1,31 @@
+doctype html
+html
+  head
+    title MWF Management System
+    // THIS is where you link the external CSS file
+    link(rel="stylesheet", href="/css/style.css")
+    script(src="/socket.io/socket.io.js")
+    script(src="/js/main.js")
+    // Allow other templates to add to the head if needed
+    block head
+
+  body
+    // Only display navigation if the user is logged in
+    if user
+      header
+        nav
+          // NOTE: Your original structure didn't have a <ul>, so I'm matching your original HTML output
+          a(href="/dashboard") Dashboard
+          a(href="/stock") Stock
+          a(href="/sales") Sales
+          if user && user.role === 'Manager'
+            a(href="/workers") Workers
+          a(href="/logout") Logout
+
+    main
+      // This is the placeholder where individual page content will be injected
+      block content
+
+    if user
+      footer
+        p &copy; #{new Date().getFullYear()} MWF Management System

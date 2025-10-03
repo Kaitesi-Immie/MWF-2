@@ -1,0 +1,53 @@
+extends layout
+
+block content
+  .page-header
+    h2 Manage Products
+    p Add and manage product inventory
+
+  .content-wrapper
+    // Add Product Form
+    .card
+      h3 Add New Product
+      form(action="/products/add", method="POST")
+        .form-row
+          .form-group
+            label(for="name") Product Name
+            input.form-input(type="text", name="name", required)
+          .form-group
+            label(for="price") Price ($)
+            input.form-input(type="number", name="price", step="0.01", min="0", required)
+        .form-row
+          .form-group
+            label(for="stock") Stock Quantity
+            input.form-input(type="number", name="stock", min="0", required)
+          .form-group
+            label(for="description") Description
+            input.form-input(type="text", name="description")
+        button.btn.btn-primary(type="submit") Add Product
+
+    // Products Table
+    .card
+      h3 Product Inventory
+      if products && products.length
+        table
+          thead
+            tr
+              th Name
+              th Description
+              th Price
+              th Stock
+              th Actions
+          tbody
+            each product in products
+              tr
+                td= product.name
+                td= product.description || '-'
+                td $#{typeof product.price === 'number' ? product.price.toFixed(2) : '0.00'}
+                td= product.stock
+                td.actions
+                  a.btn.btn-secondary(href=`/products/edit/${product._id}`) Edit
+                  form(action=`/products/delete/${product._id}`, method="POST", onsubmit="return confirm('Are you sure?')")
+                    button.btn.btn-danger(type="submit") Delete
+      else
+        p No products found.

@@ -1,0 +1,37 @@
+extends layouts.pug
+
+block content
+  h2 Sales Management
+  form(method="POST", action="/sales/add")
+    input(type="text", name="customerName", placeholder="Customer Name", required)
+    input(type="text", name="productType", placeholder="Product Type", required)
+    input(type="text", name="productName", placeholder="Product Name", required)
+    input(type="number", name="quantity", placeholder="Quantity", required)
+    select(name="paymentType")
+      option(value="Cash") Cash
+      option(value="Cheque") Cheque
+      option(value="Bank Overdraft") Bank Overdraft
+    label
+      input(type="checkbox", name="transportProvided") Transport Provided (+5%)
+    button(type="submit") Add Sale
+  hr
+  table
+    thead
+      tr
+        th Customer
+        th Product
+        th Type
+        th Quantity
+        th Total Price
+        th Agent
+        th Date
+    tbody
+      each sale in sales
+        tr
+          td= sale.customerName
+          td= sale.productName
+          td= sale.productType
+          td= sale.quantity
+          td= sale.totalPrice.toFixed(2)
+          td= sale.salesAgentName
+          td= sale.date.toDateString()

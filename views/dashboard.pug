@@ -1,0 +1,59 @@
+extends layouts.pug
+
+block content
+  h1 Welcome #{user.fullName} (#{user.role})
+
+  if user.role === 'Manager'
+    .cards
+      .card
+        h3 Total Stock
+        p #{totalStock}
+      .card
+        h3 Total Sales
+        p #{totalSales}
+      .card
+        h3 Workers
+        p #{workersCount}
+      .card
+        h3 Low Stock Alerts
+        if lowStock.length
+          ul
+            each item in lowStock
+              li #{item.productName} - Qty: #{item.quantity}
+        else
+          p None
+
+    canvas#salesChart(width="400", height="150")
+
+  else
+    .cards
+      .card
+        h3 Available Stock
+        p #{totalStock}
+      .card
+        h3 Your Sales
+        p #{userSales}
+
+  script(src="https://cdn.jsdelivr.net/npm/chart.js")
+  script(src="/js/main.js")
+  if user.role === 'Manager'
+    script.
+      const ctx = document.getElementById('salesChart').getContext('2d');
+      const salesChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: !{JSON.stringify(salesLabels)},
+          datasets: [{
+            label: 'Sales Revenue',
+            data: !{JSON.stringify(salesData)},
+            backgroundColor: '#c69c6d'
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            title: { display: true, text: 'Sales Summary' }
+          }
+        }
+      });

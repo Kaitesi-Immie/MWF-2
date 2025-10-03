@@ -1,0 +1,22 @@
+doctype html
+html
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Sign Up
+    link(rel="stylesheet", href="./css/style.css")
+  body
+    .signup-wrapper
+      .signup-card
+        h2 Sign Up
+        if error
+          p.error= error
+        form(method="POST", action="/signup")
+          input(type="text", name="name", placeholder="Full Name")
+          input(type="email", name="email", placeholder="Email")
+          input(type="password", name="password", placeholder="Password")
+          input(type="password", name="confirmPassword", placeholder="Confirm Password")
+          select(name="role")
+            option(value="manager") Manager
+            option(value="attendant") Attendant
+          button(type="submit") Sign Up

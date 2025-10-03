@@ -1,0 +1,23 @@
+doctype html
+html
+  head
+    title Login
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    link(rel="stylesheet", href="./css/style.css") 
+
+  body
+    .login-wrapper
+      .login-card
+        h2 Log In
+        if error
+          p.error= error
+
+        form(method="POST", action="/login")
+          input(type="email", name="email", placeholder="Email")
+          input(type="password", name="password", placeholder="Password")
+          button(type="submit") Log In
+
+        p.signup-link
+          | Don't have an account? 
+          a(href="/signup") Sign Up
